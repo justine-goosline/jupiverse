@@ -7,6 +7,8 @@ from fastapi import Response
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
+import retrolab  # type: ignore
+
 from jupyverse import JAPIRouter
 
 
@@ -134,7 +136,7 @@ def get_index(doc_name, retro_page):
             router.prefix_dir / "share" / "jupyter" / "lab" / "settings"
         ),
         "appUrl": "/lab",
-        "appVersion": "0.2.2",
+        "appVersion": retrolab.__version__,
         "baseUrl": "/",
         "cacheFiles": True,
         "disabledExtensions": [],
